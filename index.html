@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestra Historia ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: #0f0f1a;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* SECCIONES */
+.section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* INTRO */
+#intro {
+    background: radial-gradient(circle, #1a1a2e, #0f0f1a);
+}
+
+#intro h1 {
+    font-size: 3em;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: #ff4b6e;
+    color: white;
+    cursor: pointer;
+}
+
+/* CARTA */
+#carta {
+    padding: 40px;
+    text-align: center;
+}
+
+#texto {
+    max-width: 600px;
+    font-size: 1.3em;
+    border-right: 2px solid white;
+
+    /* CAMBIOS IMPORTANTES */
+    white-space: normal;
+    overflow: visible;
+}
+
+
+/* CARRUSEL */
+.carousel {
+    display: flex;
+    gap: 20px;
+}
+
+.polaroid {
+    background: white;
+    color: black;
+    padding: 10px;
+    border-radius: 10px;
+    transform: rotate(-5deg);
+    transition: 0.3s;
+}
+
+.polaroid:hover {
+    transform: scale(1.1) rotate(0deg);
+}
+
+.polaroid img {
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+}
+
+/* INTERACTIVO */
+.opciones button {
+    margin: 10px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+#respuesta {
+    margin-top: 20px;
+    font-size: 1.3em;
+}
+
+/* FINAL */
+#final h1 {
+    font-size: 3em;
+    animation: latido 1s infinite;
+}
+
+@keyframes latido {
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+
+#fotoFinal {
+    width: 250px;
+    border-radius: 20px;
+    margin-top: 20px;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: aparecer 2s forwards;
+}
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.hidden {
+    display: none;
+}
+
+.texto-bonito {
+    max-width: 600px;
+    margin: 20px auto;
+    font-size: 1.2em;
+    line-height: 1.6;
+    text-align: center;
+
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+
+    backdrop-filter: blur(5px);
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- INTRO -->
+<div class="section" id="intro">
+    <h1>Nuestra Historia ✨</h1>
+    <button class="btn" onclick="siguiente()">Comenzar</button>
+</div>
+
+<!-- CARTA -->
+<div class="section hidden" id="carta">
+    <div id="texto"></div>
+    <button class="btn" onclick="siguiente()">Siguiente 💌</button>
+</div>
+
+<!-- CARRUSEL -->
+<div class="section hidden">
+    <h2>Recuerdos 📸</h2>
+    <div class="carousel">
+        <div class="polaroid"><img src="foto4.jpeg"><p>Nuestro primer fin de semana</p></div>
+        <div class="polaroid"><img src="foto5.jpeg"><p>Nuestra cita a la fontana</p></div>
+        <div class="polaroid"><img src="foto6.jpeg"><p>Nuestra cita a 7 cielos</p></div>
+        <div class="polaroid"><img src="foto8.jpeg"><p>Frente al mar DJAKL</p></div><br>
+        <button class="btn" onclick="siguiente()">Siguiente 💌</button>
+    </div>
+</div>
+
+<!-- INTERACTIVO -->
+<div class="section hidden">
+    <h2>Elige un recuerdo 💭</h2>
+
+    <div class="opciones">
+        <button onclick="mostrarRecuerdo('foto1.jpeg','Nuestra primera foto, en el dia mas inexplicable pero precisamente es por eso que lo hace tan hermoso porque desde ese dia algo se empezo a crear dentro de mi y mi interes por ti crecio demasiado, desde ahi ya queria estar contigo')">
+            Nuestra primera foto
+        </button>
+
+        <button onclick="mostrarRecuerdo('foto2.jpeg','Nuestro dia especial, que no paso ese dia, definivitamente valio la pena tanto esfuerzo para que todo te saliera bien, definivitamente fue la mejor decision de mi vida, y ahi oficialize con el amor de mi vida')">
+            el dia mas especial
+        </button>
+
+        <button onclick="mostrarRecuerdo('foto3.jpeg','Tú… simplemente lo mejor que me ha pasado, la niña mas hermosa de todas y sin duda alguna me siento super orgulloso de la persona que tengo a mi lado, de lo inteligente que es, de lo atenta y de todo lo que traes, definivitamente no cambiaria absolutamente nada de ti, te amo con mi alma mi amor')">
+            Tú
+        </button>
+        <button class="btn" onclick="siguiente()">Siguiente 💌</button>
+    </div>
+
+    <div id="respuesta"></div>
+
+    <div id="recuerdo" style="margin-top:20px;">
+        <img id="imagenRecuerdo" style="width:250px; border-radius:15px; display:none;">
+        <p id="textoRecuerdo" class="texto-bonito"></p>
+    </div>
+</div>
+
+<!-- FINAL -->
+<div class="section hidden" id="final">
+    <h1>Te Amo ❤️</h1>
+
+    <img src="fotoFinal.jpeg" id="fotoFinal"> <br>
+
+    <p class="texto-bonito">
+esta parte es para mi la mas especial, porque va dedicada a esa niña en tu interior que vive y que cada vez que estas conmigo sale a tomar su lugar, yo la amo con mi alma completa y cada pedazo de mi ser le pertenece, no sabes cuanto te amo y lo mucho que realmente quiero que todo se nos de como Dios lo tiene escrito, son 3 meses pero vamos por muchisimos mas mi amor, vamos por un resto de vida juntos, mi mayor deseo totalmente
+</p>
+
+
+<script>
+/* Scroll */
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+/* Carta animada */
+const mensaje = "Hoy en nuestros 3 meses de novios, que por cierto fueron los mejores 3 meses de mi vida y en nombre de Dios sera el resto de nuestras vidas, decidi hacerte una pagina solo para ti en donde puedas ver lo mucho que te amo y lo valiosa que eres para mi ❤️";
+let i = 0;
+
+function escribir() {
+    if (i < mensaje.length) {
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribir, 40);
+    }
+}
+
+window.onload = escribir;
+
+/* Interacción */
+function responder(texto) {
+    document.getElementById("respuesta").innerHTML = texto;
+}
+
+function mostrarRecuerdo(imagen, texto) {
+    const img = document.getElementById("imagenRecuerdo");
+    const txt = document.getElementById("textoRecuerdo");
+
+    img.src = imagen;
+    img.style.display = "block";
+    txt.innerHTML = texto;
+}
+
+let pasoActual = 0; 
+const secciones = document.querySelectorAll(".section"); 
+function mostrarPaso(index) { secciones.forEach(sec => sec.classList.add("hidden")); secciones[index].classList.remove("hidden"); } 
+function siguiente() { pasoActual++; if (pasoActual < secciones.length) { mostrarPaso(pasoActual); } }
+
+</script>
+
+</body>
+</html>
+
